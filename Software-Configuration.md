@@ -63,13 +63,19 @@ ssh *username*@*IP or hostname*
 
 Example: _ssh pi@i3.local_ or _ssh pi@192.168.0.34_
 <br/><br/>
-#### 2. Navigate to your klipper directory:
+#### 2. Make sure all your packages are up to date to avoid any compatibility issues
+
+```
+apt-get update && apt-get upgrade -y
+```
+
+#### 3. Navigate to your klipper directory:
    
 ```
 cd ~/klipper/
 ```
 <br/><br/>
-#### 3. Configure your klipper firmware for the mainboard
+#### 4. Configure your klipper firmware for the mainboard
 
 ```
 make menuconfig
@@ -79,21 +85,21 @@ make menuconfig
 
  _These settings apply to all BTT mainboards running STM32H723 Chipsets_ 
 <br/><br/>
-#### 4. Compile the firmware
+#### 5. Compile the firmware
 
 ```
 make clean
 make
 ```
 <br/><br/>
-#### 5. Place your mainboard in DFU mode. The instructions to do so are in your mainboard guide.
+#### 6. Place your mainboard in DFU mode. The instructions to do so are in your mainboard guide.
  Links to Guides:
   * [BTT Kraken](https://github.com/bigtreetech/BIGTREETECH-Kraken/blob/master/BIGTREETECH%20Kraken%20V1.0%20User%20Manual.pdf)
   * [BTT Octopus Max EZ](https://github.com/bigtreetech/Octopus-Max-EZ/blob/master/BIGTREETECH%20Octopus%20MAX%20EZ%20V1.0%20User%20Manual.pdf)
   * [Octopus Pro V1.1](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro/blob/master/BTT_Octopus_pro_EN.pdf)
   * [BTT Manta M8P V2.0](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/BIGTREETECH%20MANTA%20M8P%20V2.0%20User%20Manual.pdf)
 <br/><br/>
-#### 6. Verify your device is in DFU Mode.
+#### 7. Verify your device is in DFU Mode.
 
 ```
 lsusb
@@ -101,7 +107,7 @@ lsusb
 
 ##### If the device is in DFU mode you should see your device name followed by "in DFU"  
 <br/><br/>
-#### 7. Flash the USB device using the id found above
+#### 8. Flash the USB device using the id found above
 
 ```
 make flash FLASH_DEVICE= 0483:df11
