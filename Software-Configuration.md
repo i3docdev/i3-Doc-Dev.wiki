@@ -1,7 +1,13 @@
 # Install Mainsail OS
 ### 1. Download [Raspberry Pi Imager](https://www.raspberrypi.com/software/)
 
-### 2. Insert your MicroSD card into your computer and launch Pi Imager
+### 2. Insert your MicroSD card or mount your compute module into your computer and launch Pi Imager
+
+>[!NOTE]
+>
+>If running an M8P and CM4 with EMMC you will need to follow the the instructions described in the [Manta M8P V2.0 Manual](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/BIGTREETECH%20MANTA%20M8P%20V2.0%20User%20Manual.pdf) on how to enable BOOT mode and mount and flash the OS image using rpiboot to mount the EMMC storage as a drive.
+>
+>If running an M8P and CB2 you will need to follow the the instructions described in the [Manta M8P V2.0 Manual](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/BIGTREETECH%20MANTA%20M8P%20V2.0%20User%20Manual.pdf) for how to enable BOOT mode and the  [CB2 Manual](https://github.com/bigtreetech/CB2/blob/master/BIGTREETECH%20CB2%20User%20Manual.pdf) on how to mount and flash the OS image using RkDevTool.
 
 ### 3. Choose your device
 ![rpi-imager_L8UNHyBj40](https://github.com/user-attachments/assets/6b2f7067-156e-4347-bd8a-dc0e7121c77e)
