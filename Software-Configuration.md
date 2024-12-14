@@ -24,8 +24,30 @@
      * Enable SSH
 
 ### 6. Proceed with Flash!
+
+### 7. Reinsert the SD card into your Pi
   
 # Flash Mainboard & Toolhead Board
+
+## Mainboard
+
+### 1. SSH into your Pi
+
+![MobaXterm_41eDrHD4MO](https://github.com/user-attachments/assets/6717f4a5-8ffb-4d9b-b8cf-5c5ad6c5564b)
+
+### 2. Navigate to your klipper directory:
+   
+```
+cd ~/klipper/
+```
+
+### 3. Configure your klipper firmware for the mainboard
+
+```
+make menuconfig
+
+```
+
 
 # Load Configurations
 
