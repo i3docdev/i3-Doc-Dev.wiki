@@ -31,6 +31,8 @@
 
 ## Mainboard
 
+
+
 ### 1. SSH into your Pi
 
 ![MobaXterm_41eDrHD4MO](https://github.com/user-attachments/assets/6717f4a5-8ffb-4d9b-b8cf-5c5ad6c5564b)
@@ -45,9 +47,11 @@ cd ~/klipper/
 
 ```
 make menuconfig
-
 ```
-
+USB:
+* [BTT Octopus Pro V1.1](https://ibb.co/5K2RWVh)
+* [BTT Octopus Max EZ](https://ibb.co/5K2RWVh)
+* [BTT Kraken](https://ibb.co/5K2RWVh)
 
 # Load Configurations
 
