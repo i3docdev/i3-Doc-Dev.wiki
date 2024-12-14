@@ -91,7 +91,7 @@ make menuconfig
 make clean
 make
 ```
-<br/><br/>
+
 #### 6. Place your mainboard in DFU mode. The instructions to do so are in your mainboard guide.
  Links to Guides:
   * [BTT Kraken](https://github.com/bigtreetech/BIGTREETECH-Kraken/blob/master/BIGTREETECH%20Kraken%20V1.0%20User%20Manual.pdf)
@@ -129,6 +129,8 @@ make flash FLASH_DEVICE= /dev/serial/by-id/*your device ID*
 
 
 # Load Printer Configurations
+
+### Download the premade configurations for the following boards:
 
 # Configure Toolhead Board
 
