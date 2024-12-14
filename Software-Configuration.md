@@ -29,29 +29,69 @@
   
 # Flash Mainboard & Toolhead Board
 
+> [!IMPORTANT]
+> CAN vs USB
+>
+>Depending on the hardware and network you choose the steps will be different. The guide will denote USB or CAN, so be sure to follow the correct path for your setup.
+>
+> **Note: Nitehawk36 = USB & EBB36 = CAN**
+
+
 ## Mainboard
 
+### CAN:
+[Follow this thorough guide from Esoterical](https://canbus.esoterical.online/mainboard_flashing.html)
 
+### USB:
 
-### 1. SSH into your Pi
+#### 1. SSH into your Pi
 
 ![MobaXterm_41eDrHD4MO](https://github.com/user-attachments/assets/6717f4a5-8ffb-4d9b-b8cf-5c5ad6c5564b)
 
-### 2. Navigate to your klipper directory:
+#### 2. Navigate to your klipper directory:
    
 ```
 cd ~/klipper/
 ```
 
-### 3. Configure your klipper firmware for the mainboard
+#### 3. Configure your klipper firmware for the mainboard
 
 ```
 make menuconfig
 ```
-USB:
-* [BTT Octopus Pro V1.1](https://ibb.co/5K2RWVh)
-* [BTT Octopus Max EZ](https://ibb.co/5K2RWVh)
-* [BTT Kraken](https://ibb.co/5K2RWVh)
+
+![MobaXterm_GhVNlhUpUm](https://github.com/user-attachments/assets/d9f9748d-961c-4a69-aae6-2f748a6eb822)  
+
+ _These settings apply to all BTT mainboards running STM32H723 Chipsets_ 
+
+#### 4. Compile the firmware
+
+```
+make clean
+make
+```
+
+#### 5. Place your mainboard in DFU mode. The instructions to do so are in your mainboard guide.
+ Links to Guides:
+  * [BTT Kraken](https://github.com/bigtreetech/BIGTREETECH-Kraken/blob/master/BIGTREETECH%20Kraken%20V1.0%20User%20Manual.pdf)
+  * [BTT Octopus Max EZ](https://github.com/bigtreetech/Octopus-Max-EZ/blob/master/BIGTREETECH%20Octopus%20MAX%20EZ%20V1.0%20User%20Manual.pdf)
+  * [Octopus Pro V1.1](https://github.com/bigtreetech/BIGTREETECH-OCTOPUS-Pro/blob/master/BTT_Octopus_pro_EN.pdf)
+  * [BTT Manta M8P V2.0](https://github.com/bigtreetech/Manta-M8P/blob/master/V2.0/BIGTREETECH%20MANTA%20M8P%20V2.0%20User%20Manual.pdf)
+
+#### 6. Identify the USB device id to flash.
+
+```
+ls /dev/serial/by-id/
+```
+
+#### 7. Flash the USB device using the id found above
+
+```
+make flash FLASH_DEVICE= /dev/serial/by-id/***your id here***
+```
+
+**Example:** _make flash FLASH_DEVICE= /dev/serial/by-id/usbKlipper_stm32h712xx_41003D001751303232383230-if00_
+
 
 # Load Configurations
 
