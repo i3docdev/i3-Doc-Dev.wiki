@@ -204,7 +204,7 @@ M109 S50
 TURN_OFF_HEATERS
 ```
 > [!WARNING]
-> If your feedback on your hotend temperature is not increasing, please check wiring and configuration of your hotend and thermistor before continuing.
+> If your feedback on your Hotend temperature is not increasing, please check wiring and configuration of your hotend and thermistor before continuing.
 
 ### Test Bed (Set Bed to 50C and Wait, Turn off heaters when a controlled 50C is achieved)
 ```
