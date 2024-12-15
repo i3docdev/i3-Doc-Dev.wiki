@@ -46,7 +46,9 @@
 ## Mainboard
 
 ### CAN:
-[Follow this thorough guide from Esoterical](https://canbus.esoterical.online/mainboard_flashing.html)
+
+[Prepare your system for CAN (Esoterical)](https://canbus.esoterical.online/Getting_Started.html)  
+[Flash your Mainboard with CAN (Esoterical)](https://canbus.esoterical.online/mainboard_flashing.html)
 
 ### USB:
 
@@ -127,10 +129,19 @@ make flash FLASH_DEVICE= /dev/serial/by-id/*your device ID*
 
 **Example:** _make flash FLASH_DEVICE= /dev/serial/by-id/usbKlipper_stm32h712xx_41003D001751303232383230-if00_
 
+## Toolhead:
+
+### EBB36 (CAN)
+
+[Flash your Toolhead (Esoterical)](https://canbus.esoterical.online/toolhead_flashing.html)
+
+### NH36 (USB)
+
+[Flash your NH36 (LDO Motors)](https://docs.ldomotors.com/en/Toolboard/nitehawk-36#firmware-setup-and-update)
 
 # Load Printer Configurations
 
-### Download the premade configurations for the following boards:
+## How our Configurations work
 
 # Configure Toolhead Board
 
