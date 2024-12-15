@@ -115,19 +115,17 @@ lsusb
 make flash FLASH_DEVICE= 0483:df11
 ```
 
-##### If this doesn't work, you need to get your device ID:
-
-```
-ls /dev/serial/by-id/*
-```
-
-Then flash using your newly found ID
-
-```
-make flash FLASH_DEVICE= /dev/serial/by-id/*your device ID*
-```
-
-**Example:** _make flash FLASH_DEVICE= /dev/serial/by-id/usbKlipper_stm32h712xx_41003D001751303232383230-if00_
+> [!TIP]
+>  If the above doesn't work, you need to get your device ID:
+>
+>```
+>ls /dev/serial/by-id/*
+>```
+>Then flash using your newly found ID
+>```
+>make flash FLASH_DEVICE= /dev/serial/by-id/*your device ID*
+>```
+>**Example:** _make flash FLASH_DEVICE= /dev/serial/by-id/usbKlipper_stm32h712xx_41003D001751303232383230-if00_
 
 ## Toolhead:
 
@@ -146,6 +144,76 @@ make flash FLASH_DEVICE= /dev/serial/by-id/*your device ID*
 # Configure Toolhead Board
 
 # Configuration Checks
+> [!NOTE]
+> This section assumes you that your configs have loaded without errors, if you still have issues, please refer to the common issues page before continuing.
+
+## Checking Motor Positions
+
+### We will check motor positions to ensure that we plugged our motors into the appropriate location. Refer to the Visual motor guide above and match them to the locations in your printer.cfg.
+
+### Copy and Paste the following in your Mainsail/Fluidd Console:
+
+#### Left Front Gantry Motor
+```
+STEPPER_BUZZ STEPPER=stepper_x1
+```
+
+#### Left Rear Gantry Motor
+```
+STEPPER_BUZZ STEPPER=stepper_y
+```
+
+#### Right Rear Gantry Motor
+```
+STEPPER_BUZZ STEPPER=stepper_x
+```
+
+#### Right Front Gantry Motor
+```
+STEPPER_BUZZ STEPPER=stepper_y1
+```
+
+#### Left Front Z-Axis Motor
+```
+STEPPER_BUZZ STEPPER=stepper_z
+```
+
+#### Left Rear Z-Axis Motor
+```
+STEPPER_BUZZ STEPPER=stepper_z1
+```
+
+#### Right Rear Z-Axis Motor
+```
+STEPPER_BUZZ STEPPER=stepper_z2
+```
+
+#### Right Front Z-Axis Motor
+```
+STEPPER_BUZZ STEPPER=stepper_z3
+```
+
+## Checking Heaters
+
+> [!NOTE]
+> Ensure your thermistor feedbacks are reading correctly for your Hotend and Bed before continuing.
+
+### Test Hotend (Set hotend to 50C and Wait, Turn off heaters when a controlled 50C is achieved)
+```
+M109 S50
+TURN_OFF_HEATERS
+```
+> [!WARNING]
+> If your feedback on your hotend temperature is not increasing, please check wiring and configuration of your hotend and thermistor before continuing.
+
+### Test Bed (Set Bed to 50C and Wait, Turn off heaters when a controlled 50C is achieved)
+```
+M190 S50
+TURN_OFF_HEATERS
+```
+> [!WARNING]
+> If your feedback on your Bed temperature is not increasing, please check wiring and configuration of your bed heater circuit and thermistor before continuing.
+
 
 # Configure Z-Probe
 
