@@ -18,6 +18,8 @@
 
 ## XY Motion System
 
+## Bed
+
 ## Toolhead
 
 ## Power & Electronics
