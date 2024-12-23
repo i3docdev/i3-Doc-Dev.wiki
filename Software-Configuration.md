@@ -204,7 +204,7 @@ M109 S50
 TURN_OFF_HEATERS
 ```
 > [!WARNING]
-> If your feedback on your Hotend temperature is not increasing, please check wiring and configuration of your hotend and thermistor before continuing.
+> If your feedback on your Hotend temperature is not increasing, STOP! Please check wiring and configuration of your hotend and thermistor before continuing.
 
 ### Test Bed (Set Bed to 50C and Wait, Turn off heaters when a controlled 50C is achieved)
 ```
@@ -212,12 +212,53 @@ M190 S50
 TURN_OFF_HEATERS
 ```
 > [!WARNING]
-> If your feedback on your Bed temperature is not increasing, please check wiring and configuration of your bed heater circuit and thermistor before continuing.
+> If your feedback on your Bed temperature is not increasing, STOP! Please check wiring and configuration of your bed heater circuit and thermistor before continuing.
+
+## Testing Endstops
+
+> [!TIP]
+>When testing endstops it is recommended you utilize your phone to access Mainsail/Fluidd. This will allow you to manually query your endstop states while actuating them open and closed. On Mainsail this manual query lives on the machine tab, on Fluidd, this lives on the tune tab.
+>
+>Also it is important that your endstops are accessible, this is most easily done by manually moving your toolhead to the front left of the machine.
+
+### Testing:
+
+Your Y axis endstop is in the rear right of the printer.
+
+Your X Axis endstop is located on the rear right of your toolhead.
+
+By default your endstops should show OPEN, if this is the case, press them in manually one at a time with your finger and hold, while holding manually refresh your endstop feedback, you should now see the state has changed from OPEN to TRIGGERED.
+
+> [!WARNING]
+>If your endstops did not display OPEN when the switch was untouched or did not display TRIGGERED when manually depressed, you should go back and review wiring (Signal/GND) and Board placement/Pin assignment to match the board location to the configuration pin assignment.
 
 
 # Configure Z-Probe
 
 # Perform PID Tuning
+
+> [!NOTE]
+> You should always tune your heater PIDs based on the temperatures you will be running on your machine. Run your PID temperatures for the following:
+
+>## PLA/PETG Machine:
+>### Extruder:
+>```
+>PID_CALIBRATE HEATER=extruder TARGET=200
+>```
+>### Bed:
+>```
+>PID_CALIBRATE HEATER=heater_bed TARGET=60
+>```
+
+>## ABS/ASA Machine:
+>### Extruder:
+>```
+>PID_CALIBRATE HEATER=extruder TARGET=250
+>```
+>### Bed:
+>```
+>PID_CALIBRATE HEATER=heater_bed TARGET=100
+>```
 
 # Install 3rd Party Utilities
 
